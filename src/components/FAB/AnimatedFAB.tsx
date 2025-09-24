@@ -9,7 +9,6 @@ import type {
 import {
   Animated,
   Easing,
-  GestureResponderEvent,
   I18nManager,
   Platform,
   ScrollView,
@@ -24,7 +23,12 @@ import color from 'color';
 
 import { getCombinedStyles, getFABColors, getLabelSizeWeb } from './utils';
 import { useInternalTheme } from '../../core/theming';
-import type { $Omit, $RemoveChildren, ThemeProp } from '../../types';
+import type {
+  $Omit,
+  $RemoveChildren,
+  PressableEvent,
+  ThemeProp,
+} from '../../types';
 import type { IconSource } from '../Icon';
 import Icon from '../Icon';
 import Surface from '../Surface';
@@ -82,11 +86,11 @@ export type Props = $Omit<$RemoveChildren<typeof Surface>, 'mode'> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Function to execute on long press.
    */
-  onLongPress?: (e: GestureResponderEvent) => void;
+  onLongPress?: (e: PressableEvent) => void;
   /**
    * The number of milliseconds a user must touch the element before executing `onLongPress`.
    */

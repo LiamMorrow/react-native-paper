@@ -1,12 +1,8 @@
 import * as React from 'react';
-import {
-  GestureResponderEvent,
-  Platform,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import type { StackNavigationProp } from '@react-navigation/stack';
+import { PressableProps } from 'react-native-gesture-handler';
 import {
   Appbar,
   Button,
@@ -18,6 +14,8 @@ import {
 
 import { useExampleTheme } from '../hooks/useExampleTheme';
 import ScreenWrapper from '../ScreenWrapper';
+
+type PressableEvent = Parameters<NonNullable<PressableProps['onPress']>>[0];
 
 type ContextualMenuCoord = { x: number; y: number };
 
@@ -42,7 +40,7 @@ const MenuExample = ({ navigation }: Props) => {
 
   const _getVisible = (name: string) => !!visible[name];
 
-  const _handleLongPress = (event: GestureResponderEvent) => {
+  const _handleLongPress = (event: PressableEvent) => {
     const { nativeEvent } = event;
     setContextualMenuCoor({
       x: nativeEvent.pageX,

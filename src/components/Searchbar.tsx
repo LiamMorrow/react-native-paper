@@ -2,7 +2,6 @@ import * as React from 'react';
 import {
   Animated,
   ColorValue,
-  GestureResponderEvent,
   I18nManager,
   Platform,
   StyleProp,
@@ -23,7 +22,7 @@ import IconButton from './IconButton/IconButton';
 import MaterialCommunityIcon from './MaterialCommunityIcon';
 import Surface from './Surface';
 import { useInternalTheme } from '../core/theming';
-import type { ThemeProp } from '../types';
+import type { PressableEvent, ThemeProp } from '../types';
 import { forwardRef } from '../utils/forwardRef';
 
 interface Style {
@@ -63,12 +62,12 @@ export type Props = React.ComponentPropsWithRef<typeof TextInput> & {
   /**
    * Callback to execute if we want the left icon to act as button.
    */
-  onIconPress?: (e: GestureResponderEvent) => void;
+  onIconPress?: (e: PressableEvent) => void;
 
   /**
    * Callback to execute if we want to add custom behaviour to close icon button.
    */
-  onClearIconPress?: (e: GestureResponderEvent) => void;
+  onClearIconPress?: (e: PressableEvent) => void;
   /**
    * Accessibility label for the button. This is read by the screen reader when the user taps the button.
    */
@@ -102,7 +101,7 @@ export type Props = React.ComponentPropsWithRef<typeof TextInput> & {
    * @supported Available in v5.x with theme version 3
    * Callback to execute on the right trailering icon button press.
    */
-  onTraileringIconPress?: (e: GestureResponderEvent) => void;
+  onTraileringIconPress?: (e: PressableEvent) => void;
   /**
    * Accessibility label for the right trailering icon button. This is read by the screen reader when the user taps the button.
    */

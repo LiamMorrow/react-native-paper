@@ -1,7 +1,6 @@
 import * as React from 'react';
 import {
   ColorValue,
-  GestureResponderEvent,
   Platform,
   StyleProp,
   StyleSheet,
@@ -16,7 +15,7 @@ import { Pressable } from './Pressable';
 import { getTouchableRippleColors } from './utils';
 import { Settings, SettingsContext } from '../../core/settings';
 import { useInternalTheme } from '../../core/theming';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 import { forwardRef } from '../../utils/forwardRef';
 import hasTouchHandler from '../../utils/hasTouchHandler';
 
@@ -41,19 +40,19 @@ export type Props = PressableProps & {
   /**
    * Function to execute on press. If not set, will cause the touchable to be disabled.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Function to execute on long press.
    */
-  onLongPress?: (e: GestureResponderEvent) => void;
+  onLongPress?: (e: PressableEvent) => void;
   /**
    * Function to execute immediately when a touch is engaged, before `onPressOut` and `onPress`.
    */
-  onPressIn?: (e: GestureResponderEvent) => void;
+  onPressIn?: (e: PressableEvent) => void;
   /**
    * Function to execute when a touch is released.
    */
-  onPressOut?: (e: GestureResponderEvent) => void;
+  onPressOut?: (e: PressableEvent) => void;
   /**
    * Color of the ripple effect (Android >= 5.0 and Web).
    */

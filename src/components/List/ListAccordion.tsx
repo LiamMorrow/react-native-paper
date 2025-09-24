@@ -1,7 +1,6 @@
 import * as React from 'react';
 import {
   ColorValue,
-  GestureResponderEvent,
   I18nManager,
   NativeSyntheticEvent,
   StyleProp,
@@ -18,7 +17,7 @@ import { ListAccordionGroupContext } from './ListAccordionGroup';
 import type { ListChildProps, Style } from './utils';
 import { getAccordionColors, getLeftStyles } from './utils';
 import { useInternalTheme } from '../../core/theming';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 import MaterialCommunityIcon from '../MaterialCommunityIcon';
 import TouchableRipple, {
   Props as TouchableRippleProps,
@@ -51,11 +50,11 @@ export type Props = {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Function to execute on long press.
    */
-  onLongPress?: (e: GestureResponderEvent) => void;
+  onLongPress?: (e: PressableEvent) => void;
   /**
    * The number of milliseconds a user must touch the element before executing `onLongPress`.
    */
@@ -219,7 +218,7 @@ const ListAccordion = ({
     setAlignToTop(nativeEvent.lines.length >= 2);
   };
 
-  const handlePressAction = (e: GestureResponderEvent) => {
+  const handlePressAction = (e: PressableEvent) => {
     onPress?.(e);
 
     if (expandedProp === undefined) {

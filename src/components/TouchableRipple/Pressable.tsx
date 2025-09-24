@@ -1,12 +1,10 @@
 import type * as React from 'react';
-import type {
-  Animated,
+import type { Animated, StyleProp, View, ViewStyle } from 'react-native';
+
+import {
+  Pressable as PressableNative,
   PressableProps as PressableNativeProps,
-  StyleProp,
-  View,
-  ViewStyle,
-} from 'react-native';
-import { Pressable as PressableNative } from 'react-native';
+} from 'react-native-gesture-handler';
 
 // This component is added to support type-safe hover and focus states on web
 // https://necolas.github.io/react-native-web/docs/pressable/

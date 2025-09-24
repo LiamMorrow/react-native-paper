@@ -1,6 +1,5 @@
 import * as React from 'react';
 import {
-  GestureResponderEvent,
   StyleProp,
   StyleSheet,
   ViewStyle,
@@ -15,7 +14,7 @@ import { ToggleButtonGroupContext } from './ToggleButtonGroup';
 import { getToggleButtonColor } from './utils';
 import { useInternalTheme } from '../../core/theming';
 import { black, white } from '../../styles/themes/v2/colors';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 import { forwardRef } from '../../utils/forwardRef';
 import type { IconSource } from '../Icon';
 import IconButton from '../IconButton/IconButton';
@@ -48,7 +47,7 @@ export type Props = {
   /**
    * Function to execute on press.
    */
-  onPress?: (value?: GestureResponderEvent | string) => void;
+  onPress?: (value?: PressableEvent | string) => void;
   /**
    * Value of button.
    */
@@ -139,7 +138,7 @@ const ToggleButton = forwardRef<View, Props>(
             <IconButton
               borderless={false}
               icon={icon}
-              onPress={(e?: GestureResponderEvent | string) => {
+              onPress={(e?: PressableEvent | string) => {
                 if (onPress) {
                   onPress(e);
                 }

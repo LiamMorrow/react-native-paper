@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { FlatList } from 'react-native';
 
 import { Card, IconButton, SegmentedButtons } from 'react-native-paper';
 

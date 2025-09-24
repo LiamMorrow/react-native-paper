@@ -2,9 +2,7 @@ import React from 'react';
 import {
   Animated,
   DimensionValue,
-  GestureResponderEvent,
   LayoutChangeEvent,
-  Pressable,
   StyleProp,
   StyleSheet,
   Text,
@@ -12,10 +10,12 @@ import {
   ViewStyle,
 } from 'react-native';
 
+import { Pressable } from 'react-native-gesture-handler';
+
 import { AdornmentSide } from './enums';
 import { getTextColor } from './utils';
 import { useInternalTheme } from '../../../core/theming';
-import type { ThemeProp } from '../../../types';
+import type { PressableEvent, ThemeProp } from '../../../types';
 import { getConstants } from '../helpers';
 
 export type Props = {
@@ -27,7 +27,7 @@ export type Props = {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Accessibility label for the affix. This is read by the screen reader when the user taps the affix.
    */

@@ -16,9 +16,9 @@ import {
   StyleSheet,
   View,
   ViewStyle,
-  Pressable,
 } from 'react-native';
 
+import { Pressable } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MenuItem from './MenuItem';

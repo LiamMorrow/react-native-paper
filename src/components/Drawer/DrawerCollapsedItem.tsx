@@ -1,10 +1,8 @@
 import * as React from 'react';
 import {
   Animated,
-  GestureResponderEvent,
   NativeSyntheticEvent,
   Platform,
-  Pressable,
   StyleProp,
   StyleSheet,
   TextLayoutEventData,
@@ -12,8 +10,10 @@ import {
   ViewStyle,
 } from 'react-native';
 
+import { Pressable } from 'react-native-gesture-handler';
+
 import { useInternalTheme } from '../../core/theming';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 import Badge from '../Badge';
 import Icon, { IconSource } from '../Icon';
 import Text from '../Typography/Text';
@@ -48,7 +48,7 @@ export type Props = React.ComponentPropsWithRef<typeof View> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Specifies the largest possible scale a label font can reach.
    */

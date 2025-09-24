@@ -1,13 +1,7 @@
 import * as React from 'react';
-import {
-  StyleSheet,
-  StyleProp,
-  ViewStyle,
-  TextStyle,
-  GestureResponderEvent,
-} from 'react-native';
+import { StyleSheet, StyleProp, ViewStyle, TextStyle } from 'react-native';
 
-import type { $RemoveChildren } from '../../types';
+import type { $RemoveChildren, PressableEvent } from '../../types';
 import TouchableRipple from '../TouchableRipple/TouchableRipple';
 import Text from '../Typography/Text';
 
@@ -23,7 +17,7 @@ export type Props = $RemoveChildren<typeof TouchableRipple> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   style?: StyleProp<ViewStyle>;
   /**
    * Text content style of the `DataTableCell`.

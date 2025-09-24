@@ -3,23 +3,27 @@ import {
   AccessibilityState,
   Animated,
   ColorValue,
-  GestureResponderEvent,
   Platform,
   PressableAndroidRippleConfig,
   StyleProp,
   StyleSheet,
   TextStyle,
-  Pressable,
   View,
   ViewStyle,
 } from 'react-native';
 
+import { Pressable } from 'react-native-gesture-handler';
 import useLatestCallback from 'use-latest-callback';
 
 import { ChipAvatarProps, getChipColors } from './helpers';
 import { useInternalTheme } from '../../core/theming';
 import { white } from '../../styles/themes/v2/colors';
-import type { $Omit, EllipsizeProp, ThemeProp } from '../../types';
+import type {
+  $Omit,
+  EllipsizeProp,
+  PressableEvent,
+  ThemeProp,
+} from '../../types';
 import hasTouchHandler from '../../utils/hasTouchHandler';
 import type { IconSource } from '../Icon';
 import Icon from '../Icon';
@@ -97,7 +101,7 @@ export type Props = $Omit<React.ComponentProps<typeof Surface>, 'mode'> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Function to execute on long press.
    */
@@ -105,11 +109,11 @@ export type Props = $Omit<React.ComponentProps<typeof Surface>, 'mode'> & {
   /**
    * Function to execute as soon as the touchable element is pressed and invoked even before onPress.
    */
-  onPressIn?: (e: GestureResponderEvent) => void;
+  onPressIn?: (e: PressableEvent) => void;
   /**
    * Function to execute as soon as the touch is released even before onPress.
    */
-  onPressOut?: (e: GestureResponderEvent) => void;
+  onPressOut?: (e: PressableEvent) => void;
   /**
    * Function to execute on close button press. The close button appears only when this prop is specified.
    */
@@ -228,7 +232,7 @@ const Chip = ({
 
   const isOutlined = mode === 'outlined';
 
-  const handlePressIn = useLatestCallback((e: GestureResponderEvent) => {
+  const handlePressIn = useLatestCallback((e: PressableEvent) => {
     const { scale } = theme.animation;
     onPressIn?.(e);
     Animated.timing(elevation, {
@@ -239,7 +243,7 @@ const Chip = ({
     }).start();
   });
 
-  const handlePressOut = useLatestCallback((e: GestureResponderEvent) => {
+  const handlePressOut = useLatestCallback((e: PressableEvent) => {
     const { scale } = theme.animation;
     onPressOut?.(e);
     Animated.timing(elevation, {

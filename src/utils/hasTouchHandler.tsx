@@ -1,4 +1,4 @@
-import type { GestureResponderEvent } from 'react-native';
+import { PressableEvent } from '../types';
 
 const touchableEvents = [
   'onPress',
@@ -8,10 +8,7 @@ const touchableEvents = [
 ] as const;
 
 type TouchableEventObject = Partial<
-  Record<
-    (typeof touchableEvents)[number],
-    (event: GestureResponderEvent) => void
-  >
+  Record<(typeof touchableEvents)[number], (event: PressableEvent) => void>
 >;
 
 export default function hasTouchHandler(

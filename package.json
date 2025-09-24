@@ -96,6 +96,7 @@
     "react-dom": "18.3.1",
     "react-native": "0.77.0",
     "react-native-builder-bob": "^0.21.3",
+    "react-native-gesture-handler": "~2.22.0",
     "react-native-safe-area-context": "5.1.0",
     "react-test-renderer": "18.3.1",
     "release-it": "^13.4.0",
@@ -105,6 +106,7 @@
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
+    "react-native-gesture-handler": "^2.0.0",
     "react-native-safe-area-context": "*"
   },
   "husky": {

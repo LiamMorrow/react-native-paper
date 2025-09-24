@@ -6,12 +6,12 @@ import {
   Platform,
   StyleProp,
   StyleSheet,
-  Pressable,
   View,
   ViewStyle,
 } from 'react-native';
 
 import color from 'color';
+import { Pressable } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {

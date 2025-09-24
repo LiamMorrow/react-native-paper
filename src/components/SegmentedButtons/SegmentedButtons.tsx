@@ -1,6 +1,5 @@
 import * as React from 'react';
 import {
-  GestureResponderEvent,
   StyleProp,
   StyleSheet,
   TextStyle,
@@ -8,7 +7,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import type { ThemeProp } from 'src/types';
+import type { PressableEvent, ThemeProp } from 'src/types';
 
 import SegmentedButtonItem from './SegmentedButtonItem';
 import { getDisabledSegmentedButtonStyle } from './utils';
@@ -68,7 +67,7 @@ export type Props<T extends string = string> = {
     accessibilityLabel?: string;
     checkedColor?: string;
     uncheckedColor?: string;
-    onPress?: (event: GestureResponderEvent) => void;
+    onPress?: (event: PressableEvent) => void;
     label?: string;
     showSelectedCheck?: boolean;
     style?: StyleProp<ViewStyle>;
@@ -153,7 +152,7 @@ const SegmentedButtons = <T extends string = string>({
             ? value.includes(item.value)
             : value === item.value;
 
-        const onPress = (e: GestureResponderEvent) => {
+        const onPress = (e: PressableEvent) => {
           item.onPress?.(e);
 
           const nextValue =

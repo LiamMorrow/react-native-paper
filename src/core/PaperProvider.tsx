@@ -6,6 +6,8 @@ import {
   NativeEventSubscription,
 } from 'react-native';
 
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
 import SafeAreaProviderCompat from './SafeAreaProviderCompat';
 import { Provider as SettingsProvider, Settings } from './settings';
 import { defaultThemesByVersion, ThemeProvider } from './theming';
@@ -112,7 +114,9 @@ const PaperProvider = (props: Props) => {
     <SafeAreaProviderCompat>
       <PortalHost>
         <SettingsProvider value={settingsValue}>
-          <ThemeProvider theme={theme}>{children}</ThemeProvider>
+          <ThemeProvider theme={theme}>
+            <GestureHandlerRootView>{children}</GestureHandlerRootView>
+          </ThemeProvider>
         </SettingsProvider>
       </PortalHost>
     </SafeAreaProviderCompat>

@@ -3,7 +3,6 @@ import {
   AccessibilityRole,
   Animated,
   ColorValue,
-  GestureResponderEvent,
   Platform,
   PressableAndroidRippleConfig,
   StyleProp,
@@ -21,7 +20,7 @@ import {
   getButtonTouchableRippleStyle,
 } from './utils';
 import { useInternalTheme } from '../../core/theming';
-import type { $Omit, ThemeProp } from '../../types';
+import type { $Omit, PressableEvent, ThemeProp } from '../../types';
 import { forwardRef } from '../../utils/forwardRef';
 import hasTouchHandler from '../../utils/hasTouchHandler';
 import { splitStyles } from '../../utils/splitStyles';
@@ -110,19 +109,19 @@ export type Props = $Omit<React.ComponentProps<typeof Surface>, 'mode'> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Function to execute as soon as the touchable element is pressed and invoked even before onPress.
    */
-  onPressIn?: (e: GestureResponderEvent) => void;
+  onPressIn?: (e: PressableEvent) => void;
   /**
    * Function to execute as soon as the touch is released even before onPress.
    */
-  onPressOut?: (e: GestureResponderEvent) => void;
+  onPressOut?: (e: PressableEvent) => void;
   /**
    * Function to execute on long press.
    */
-  onLongPress?: (e: GestureResponderEvent) => void;
+  onLongPress?: (e: PressableEvent) => void;
   /**
    * The number of milliseconds a user must touch the element before executing `onLongPress`.
    */
@@ -248,7 +247,7 @@ const Button = (
     });
   }, [isElevationEntitled, elevation, initialElevation]);
 
-  const handlePressIn = (e: GestureResponderEvent) => {
+  const handlePressIn = (e: PressableEvent) => {
     onPressIn?.(e);
     if (isV3 ? isMode('elevated') : isMode('contained')) {
       const { scale } = animation;
@@ -261,7 +260,7 @@ const Button = (
     }
   };
 
-  const handlePressOut = (e: GestureResponderEvent) => {
+  const handlePressOut = (e: PressableEvent) => {
     onPressOut?.(e);
     if (isV3 ? isMode('elevated') : isMode('contained')) {
       const { scale } = animation;

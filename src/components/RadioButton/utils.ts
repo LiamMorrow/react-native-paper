@@ -1,4 +1,4 @@
-import type { GestureResponderEvent } from 'react-native';
+import { PressableEvent } from '../../types';
 
 export const handlePress = ({
   onPress,
@@ -6,10 +6,10 @@ export const handlePress = ({
   onValueChange,
   event,
 }: {
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   value: string;
   onValueChange?: (value: string) => void;
-  event: GestureResponderEvent;
+  event: PressableEvent;
 }) => {
   if (onPress && onValueChange) {
     console.warn(

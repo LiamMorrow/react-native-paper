@@ -1,10 +1,8 @@
 import * as React from 'react';
 import {
   Animated,
-  GestureResponderEvent,
   I18nManager,
   PixelRatio,
-  Pressable,
   StyleProp,
   StyleSheet,
   TextStyle,
@@ -12,9 +10,10 @@ import {
 } from 'react-native';
 
 import color from 'color';
+import { Pressable } from 'react-native-gesture-handler';
 
 import { useInternalTheme } from '../../core/theming';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 import MaterialCommunityIcon from '../MaterialCommunityIcon';
 import Text from '../Typography/Text';
 
@@ -38,7 +37,7 @@ export type Props = React.ComponentPropsWithRef<typeof Pressable> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   style?: StyleProp<ViewStyle>;
   /**
    * Text content style of the `DataTableTitle`.

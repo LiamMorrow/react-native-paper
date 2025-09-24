@@ -2,7 +2,6 @@ import * as React from 'react';
 import {
   Animated,
   ColorValue,
-  GestureResponderEvent,
   Pressable,
   StyleProp,
   StyleSheet,
@@ -16,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FAB from './FAB';
 import { getFABGroupColors } from './utils';
 import { useInternalTheme } from '../../core/theming';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 import Card from '../Card/Card';
 import type { IconSource } from '../Icon';
 import Text from '../Typography/Text';
@@ -57,7 +56,7 @@ export type Props = {
     wrapperStyle?: StyleProp<ViewStyle>;
     labelStyle?: StyleProp<TextStyle>;
     labelMaxFontSizeMultiplier?: number;
-    onPress: (e: GestureResponderEvent) => void;
+    onPress: (e: PressableEvent) => void;
     size?: 'small' | 'medium';
     testID?: string;
     rippleColor?: ColorValue;
@@ -86,11 +85,11 @@ export type Props = {
   /**
    * Function to execute on pressing the `FAB`.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Function to execute on long pressing the `FAB`.
    */
-  onLongPress?: (e: GestureResponderEvent) => void;
+  onLongPress?: (e: PressableEvent) => void;
   /**
    * Makes actions stack appear on long press instead of on press.
    */
@@ -243,7 +242,7 @@ const FABGroup = ({
         color?: string;
         accessibilityLabel?: string;
         style?: Animated.WithAnimatedValue<StyleProp<ViewStyle>>;
-        onPress: (e: GestureResponderEvent) => void;
+        onPress: (e: PressableEvent) => void;
         testID?: string;
       }[]
     | null
@@ -299,14 +298,14 @@ const FABGroup = ({
   const close = () => onStateChange({ open: false });
   const toggle = () => onStateChange({ open: !open });
 
-  const handlePress = (e: GestureResponderEvent) => {
+  const handlePress = (e: PressableEvent) => {
     onPress?.(e);
     if (!toggleStackOnLongPress || open) {
       toggle();
     }
   };
 
-  const handleLongPress = (e: GestureResponderEvent) => {
+  const handleLongPress = (e: PressableEvent) => {
     if (!open || enableLongPressWhenStackOpened) {
       onLongPress?.(e);
       if (toggleStackOnLongPress) {
@@ -405,7 +404,7 @@ const FABGroup = ({
                 : it.label;
             const size = typeof it.size !== 'undefined' ? it.size : 'small';
 
-            const handleActionPress = (e: GestureResponderEvent) => {
+            const handleActionPress = (e: PressableEvent) => {
               it.onPress(e);
               close();
             };

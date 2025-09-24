@@ -1,23 +1,27 @@
 import * as React from 'react';
 import {
   AccessibilityRole,
-  GestureResponderEvent,
   Platform,
   StyleProp,
   StyleSheet,
   TextStyle,
-  Pressable,
   View,
   ViewStyle,
   ViewProps,
 } from 'react-native';
 
 import color from 'color';
+import { Pressable } from 'react-native-gesture-handler';
 
 import { modeTextVariant } from './utils';
 import { useInternalTheme } from '../../core/theming';
 import { white } from '../../styles/themes/v2/colors';
-import type { $RemoveChildren, MD3TypescaleKey, ThemeProp } from '../../types';
+import type {
+  $RemoveChildren,
+  MD3TypescaleKey,
+  PressableEvent,
+  ThemeProp,
+} from '../../types';
 import Text, { TextRef } from '../Typography/Text';
 
 type TitleString = {
@@ -55,7 +59,7 @@ export type Props = $RemoveChildren<typeof View> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * If true, disable all interactions for this component.
    */

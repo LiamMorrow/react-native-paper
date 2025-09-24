@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import { Animated, FlatList, Platform, StyleSheet, View } from 'react-native';
+import { Animated, Platform, StyleSheet, View } from 'react-native';
+import { FlatList } from 'react-native';
 
 import Icon from '@expo/vector-icons/MaterialCommunityIcons';
 import {

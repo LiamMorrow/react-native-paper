@@ -5,7 +5,6 @@ import {
   Platform,
   ViewStyle,
   StyleSheet,
-  GestureResponderEvent,
   View,
   ColorValue,
 } from 'react-native';
@@ -15,7 +14,7 @@ import { Pressable } from './Pressable';
 import { getTouchableRippleColors } from './utils';
 import { Settings, SettingsContext } from '../../core/settings';
 import { useInternalTheme } from '../../core/theming';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 import { forwardRef } from '../../utils/forwardRef';
 import hasTouchHandler from '../../utils/hasTouchHandler';
 
@@ -27,10 +26,10 @@ export type Props = PressableProps & {
   background?: PressableAndroidRippleConfig;
   centered?: boolean;
   disabled?: boolean;
-  onPress?: (e: GestureResponderEvent) => void | null;
-  onLongPress?: (e: GestureResponderEvent) => void;
-  onPressIn?: (e: GestureResponderEvent) => void;
-  onPressOut?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void | null;
+  onLongPress?: (e: PressableEvent) => void;
+  onPressIn?: (e: PressableEvent) => void;
+  onPressOut?: (e: PressableEvent) => void;
   rippleColor?: ColorValue;
   underlayColor?: string;
   children: React.ReactNode;

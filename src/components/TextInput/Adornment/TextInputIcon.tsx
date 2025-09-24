@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   ColorValue,
-  GestureResponderEvent,
   StyleProp,
   StyleSheet,
   View,
@@ -10,7 +9,7 @@ import {
 
 import { getIconColor } from './utils';
 import { useInternalTheme } from '../../../core/theming';
-import type { $Omit, ThemeProp } from '../../../types';
+import type { $Omit, PressableEvent, ThemeProp } from '../../../types';
 import type { IconSource } from '../../Icon';
 import IconButton from '../../IconButton/IconButton';
 import { ICON_SIZE } from '../constants';
@@ -28,7 +27,7 @@ export type Props = $Omit<
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Whether the TextInput will focus after onPress.
    */
@@ -139,7 +138,7 @@ const TextInputIcon = ({
     React.useContext(StyleContext);
 
   const onPressWithFocusControl = React.useCallback(
-    (e: GestureResponderEvent) => {
+    (e: PressableEvent) => {
       if (forceTextInputFocus && !isTextInputFocused) {
         forceFocus();
       }

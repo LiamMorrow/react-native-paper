@@ -20483,6 +20483,7 @@ __metadata:
     react-dom: "npm:18.3.1"
     react-native: "npm:0.77.0"
     react-native-builder-bob: "npm:^0.21.3"
+    react-native-gesture-handler: "npm:~2.22.0"
     react-native-safe-area-context: "npm:5.1.0"
     react-test-renderer: "npm:18.3.1"
     release-it: "npm:^13.4.0"
@@ -20492,6 +20493,7 @@ __metadata:
   peerDependencies:
     react: "*"
     react-native: "*"
+    react-native-gesture-handler: ^2.0.0
     react-native-safe-area-context: "*"
   languageName: unknown
   linkType: soft

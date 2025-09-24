@@ -5,10 +5,10 @@ import {
   LayoutChangeEvent,
   StyleSheet,
   Platform,
-  Pressable,
   ViewStyle,
 } from 'react-native';
 
+import { Pressable } from 'react-native-gesture-handler';
 import type { ThemeProp } from 'src/types';
 
 import { getTooltipPosition, Measurement, TooltipChildProps } from './utils';

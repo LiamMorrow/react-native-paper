@@ -1,7 +1,6 @@
 import * as React from 'react';
 import {
   ColorValue,
-  GestureResponderEvent,
   PressableAndroidRippleConfig,
   StyleProp,
   StyleSheet,
@@ -12,7 +11,7 @@ import {
 import color from 'color';
 
 import { useInternalTheme } from '../../core/theming';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 import Icon, { IconSource } from '../Icon';
 import TouchableRipple, {
   Props as TouchableRippleProps,
@@ -39,7 +38,7 @@ export type Props = React.ComponentPropsWithRef<typeof View> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Type of background drawabale to display the feedback (Android).
    * https://reactnative.dev/docs/pressable#rippleconfig

@@ -3,7 +3,6 @@ import {
   AccessibilityState,
   Animated,
   ColorValue,
-  GestureResponderEvent,
   PressableAndroidRippleConfig,
   StyleProp,
   StyleSheet,
@@ -13,7 +12,12 @@ import {
 
 import { getExtendedFabStyle, getFABColors, getFabStyle } from './utils';
 import { useInternalTheme } from '../../core/theming';
-import type { $Omit, $RemoveChildren, ThemeProp } from '../../types';
+import type {
+  $Omit,
+  $RemoveChildren,
+  PressableEvent,
+  ThemeProp,
+} from '../../types';
 import { forwardRef } from '../../utils/forwardRef';
 import ActivityIndicator from '../ActivityIndicator';
 import CrossFadeIcon from '../CrossFadeIcon';
@@ -98,11 +102,11 @@ export type Props = $Omit<$RemoveChildren<typeof Surface>, 'mode'> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Function to execute on long press.
    */
-  onLongPress?: (e: GestureResponderEvent) => void;
+  onLongPress?: (e: PressableEvent) => void;
   /**
    * The number of milliseconds a user must touch the element before executing `onLongPress`.
    */

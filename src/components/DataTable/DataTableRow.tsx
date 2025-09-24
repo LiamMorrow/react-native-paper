@@ -1,6 +1,5 @@
 import * as React from 'react';
 import {
-  GestureResponderEvent,
   StyleProp,
   StyleSheet,
   View,
@@ -12,7 +11,7 @@ import color from 'color';
 
 import { useInternalTheme } from '../../core/theming';
 import { black, white } from '../../styles/themes/v2/colors';
-import type { $RemoveChildren, ThemeProp } from '../../types';
+import type { $RemoveChildren, PressableEvent, ThemeProp } from '../../types';
 import TouchableRipple from '../TouchableRipple/TouchableRipple';
 
 export type Props = $RemoveChildren<typeof TouchableRipple> & {
@@ -23,7 +22,7 @@ export type Props = $RemoveChildren<typeof TouchableRipple> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   style?: StyleProp<ViewStyle>;
   /**
    * @optional

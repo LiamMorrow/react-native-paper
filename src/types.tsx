@@ -1,6 +1,11 @@
 import type * as React from 'react';
 
 import type { $DeepPartial } from '@callstack/react-theme-provider';
+import { PressableProps } from 'react-native-gesture-handler';
+
+export type PressableEvent = Parameters<
+  NonNullable<PressableProps['onPress']>
+>[0];
 
 export type Font = {
   fontFamily: string;

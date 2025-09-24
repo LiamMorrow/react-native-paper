@@ -1,14 +1,7 @@
 import * as React from 'react';
-import {
-  Animated,
-  GestureResponderEvent,
-  StyleProp,
-  StyleSheet,
-  Pressable,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { Animated, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 
+import { Pressable } from 'react-native-gesture-handler';
 import useLatestCallback from 'use-latest-callback';
 
 import CardActions from './CardActions';
@@ -17,7 +10,7 @@ import CardCover from './CardCover';
 import CardTitle from './CardTitle';
 import { getCardColors } from './utils';
 import { useInternalTheme } from '../../core/theming';
-import type { $Omit, ThemeProp } from '../../types';
+import type { $Omit, PressableEvent, ThemeProp } from '../../types';
 import { forwardRef } from '../../utils/forwardRef';
 import hasTouchHandler from '../../utils/hasTouchHandler';
 import { splitStyles } from '../../utils/splitStyles';
@@ -68,15 +61,15 @@ export type Props = $Omit<React.ComponentProps<typeof Surface>, 'mode'> & {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Function to execute as soon as the touchable element is pressed and invoked even before onPress.
    */
-  onPressIn?: (e: GestureResponderEvent) => void;
+  onPressIn?: (e: PressableEvent) => void;
   /**
    * Function to execute as soon as the touch is released even before onPress.
    */
-  onPressOut?: (e: GestureResponderEvent) => void;
+  onPressOut?: (e: PressableEvent) => void;
   /**
    * The number of milliseconds a user must touch the element before executing `onLongPress`.
    */
@@ -233,12 +226,12 @@ const Card = (
     }
   };
 
-  const handlePressIn = useLatestCallback((e: GestureResponderEvent) => {
+  const handlePressIn = useLatestCallback((e: PressableEvent) => {
     onPressIn?.(e);
     runElevationAnimation('in');
   });
 
-  const handlePressOut = useLatestCallback((e: GestureResponderEvent) => {
+  const handlePressOut = useLatestCallback((e: PressableEvent) => {
     onPressOut?.(e);
     runElevationAnimation('out');
   });

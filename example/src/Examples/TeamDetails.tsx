@@ -1,7 +1,6 @@
 import * as React from 'react';
 import {
   Easing,
-  FlatList,
   ScrollView,
   StyleSheet,
   useColorScheme,
@@ -9,6 +8,7 @@ import {
 } from 'react-native';
 
 import type { StackNavigationProp } from '@react-navigation/stack';
+import { FlatList } from 'react-native';
 import {
   Appbar,
   BottomNavigation,

@@ -1,10 +1,10 @@
 import * as React from 'react';
-import { GestureResponderEvent, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
 import RadioButtonAndroid from './RadioButtonAndroid';
 import RadioButtonIOS from './RadioButtonIOS';
 import { useInternalTheme } from '../../core/theming';
-import type { ThemeProp } from '../../types';
+import type { PressableEvent, ThemeProp } from '../../types';
 
 export type Props = {
   /**
@@ -22,7 +22,7 @@ export type Props = {
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   /**
    * Custom color for unchecked radio.
    */

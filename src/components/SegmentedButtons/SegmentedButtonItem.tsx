@@ -2,7 +2,6 @@ import * as React from 'react';
 import {
   Animated,
   ColorValue,
-  GestureResponderEvent,
   PressableAndroidRippleConfig,
   StyleProp,
   StyleSheet,
@@ -12,7 +11,6 @@ import {
 } from 'react-native';
 
 import color from 'color';
-import type { ThemeProp } from 'src/types';
 
 import {
   getSegmentedButtonBorderRadius,
@@ -20,6 +18,7 @@ import {
   getSegmentedButtonDensityPadding,
 } from './utils';
 import { useInternalTheme } from '../../core/theming';
+import type { PressableEvent, ThemeProp } from '../../types';
 import type { IconSource } from '../Icon';
 import Icon from '../Icon';
 import TouchableRipple, {
@@ -66,7 +65,7 @@ export type Props = {
   /**
    * Function to execute on press.
    */
-  onPress?: (event: GestureResponderEvent) => void;
+  onPress?: (event: PressableEvent) => void;
   /**
    * Value of button.
    */

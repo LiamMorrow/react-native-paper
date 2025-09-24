@@ -1,13 +1,7 @@
 import * as React from 'react';
-import type {
-  Animated,
-  GestureResponderEvent,
-  StyleProp,
-  View,
-  ViewStyle,
-} from 'react-native';
+import type { Animated, StyleProp, View, ViewStyle } from 'react-native';
 
-import type { $Omit } from './../../types';
+import type { $Omit, PressableEvent } from './../../types';
 import AppbarAction from './AppbarAction';
 import AppbarBackIcon from './AppbarBackIcon';
 import { forwardRef } from '../../utils/forwardRef';
@@ -35,7 +29,7 @@ export type Props = $Omit<
   /**
    * Function to execute on press.
    */
-  onPress?: (e: GestureResponderEvent) => void;
+  onPress?: (e: PressableEvent) => void;
   style?: Animated.WithAnimatedValue<StyleProp<ViewStyle>>;
   ref?: React.RefObject<View>;
 };
